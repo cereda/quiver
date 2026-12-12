@@ -657,7 +657,7 @@ class QuiverReplTest {
     }
 
     @Test
-    fun `the completion of an input names the symbols of the program`() {
+    fun `the completion of an input names the symbols of the automaton of the program`() {
         val session = QuiverSession()
         session.load("src/test/resources/simple.quiver")
         val completion = completionAt("", 0, session)

@@ -134,7 +134,7 @@ private fun wordsCompletion(text: String, word: String, words: List<String>): Co
  * comma is fixed, and the symbol after it is the one being completed.
  *
  * @param word the word at the cursor.
- * @param symbols the symbols of the loaded program.
+ * @param symbols the symbols of the automaton of the loaded program.
  * @return the completion of the cursor.
  */
 private fun inputCompletion(word: String, symbols: List<String>): Completion {

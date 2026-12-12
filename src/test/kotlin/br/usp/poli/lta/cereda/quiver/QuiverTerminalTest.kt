@@ -35,7 +35,7 @@ class QuiverTerminalTest {
     }
 
     @Test
-    fun `the completer offers the symbols of the program`() {
+    fun `the completer offers the symbols of the automaton of the program`() {
         val session = QuiverSession()
         session.load("src/test/resources/simple.quiver")
         val candidates = mutableListOf<Candidate>()

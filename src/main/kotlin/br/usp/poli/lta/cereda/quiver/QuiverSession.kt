@@ -51,10 +51,12 @@ internal class QuiverSession {
     private var ruleIndex: Map<String, List<Rule>>? = null
 
     /**
-     * The symbols of the loaded program.
+     * The symbols of the automaton of the loaded program.
      *
-     * The symbols are the ones the completion offers, and they change only
-     * when the program changes, so they are computed once per load.
+     * These are the symbols the completion offers, and they are the ones the
+     * automaton had when the program was loaded: a rule that inserts a
+     * transition with a new symbol does not extend them, so the list is
+     * computed once per load.
      */
     private var symbols: List<String> = emptyList()
 
@@ -322,7 +324,7 @@ internal class QuiverSession {
     }
 
     /**
-     * The symbols of the loaded program.
+     * The symbols of the automaton of the loaded program.
      *
      * The symbols are the labels of the transitions of the automaton, and the
      * internal marker is not one of them: it is the transition taken without

@@ -1,7 +1,7 @@
 # Quiver: a term-rewriting language for adaptive automata
 
 A Kotlin/JVM implementation of **Quiver**, a type-safe term-rewriting language
-for adaptive automata. The current release is **3.0.1**.
+for adaptive automata. The current release is **3.0.2**.
 
 An **adaptive automaton** is a finite automaton whose transition function may change
 while it runs. Quiver describes such an automaton as a set of rewrite rules: each rule
@@ -15,6 +15,37 @@ semantics.
   the normative description of the syntax and the semantics.
 * **Examples:** [`docs/examples.md`](docs/examples.md), a step-by-step walkthrough
   of every example program that ships with the interpreter.
+
+## The paper, and the other parts of the project
+
+The language is described in the paper *Quiver: a term-rewriting language for
+adaptive automata*, by Paulo Roberto Massa Cereda. The paper is a preprint, and
+its source is in the repository of the article:
+
+| Part | Where it is | Licence |
+|---|---|---|
+| **The paper** (source) | [`cereda/quiver-article`](https://github.com/cereda/quiver-article) | GPL-3.0-or-later |
+| **The formalisation** (Lean 4) | [`cereda/quiver-lean`](https://github.com/cereda/quiver-lean) | GPL-3.0-or-later |
+| **This interpreter** (Kotlin) | [`cereda/quiver`](https://github.com/cereda/quiver) | GPL-3.0-or-later |
+| **A second implementation** (Rust) | [`cereda/ruiver`](https://github.com/cereda/ruiver) | GPL-3.0-or-later |
+
+The Lean 4 formalisation is the one that accompanies the paper: it mechanises
+the semantics of the language, and the statements of the paper are consequences
+of its definitions. The reference implementation is the document that fixes the
+semantics, and the paper follows it.
+
+The **Rust implementation** is an independent implementation of the same
+language, and is not part of the paper's claims.
+
+### Citing this work
+
+The preprint is deposited on Zenodo, and every part of the project has a DOI:
+
+| Work | DOI |
+|---|---|
+| The paper (preprint) | *the DOI is added here once the deposit is published* |
+| This interpreter | *the DOI is added here once the deposit is published* |
+| The formalisation | *the DOI is added here once the deposit is published* |
 
 ## Quick start
 
@@ -34,9 +65,9 @@ The build produces a self-contained executable jar (the shadow jar replaces the 
 jar in `build/libs`), so the interpreter runs with no Gradle and no classpath:
 
 ```bash
-java -jar build/libs/quiver-3.0.1.jar run -i src/main/resources/rec.quiver a a b b c c
+java -jar build/libs/quiver-3.0.2.jar run -i src/main/resources/rec.quiver a a b b c c
 # the same jar starts the interactive REPL when it is told to:
-java -jar build/libs/quiver-3.0.1.jar repl
+java -jar build/libs/quiver-3.0.2.jar repl
 ```
 
 The command prints `true` when the input is recognized and `false` otherwise; an
@@ -86,7 +117,7 @@ line, and `-V` (or `--version`) reports the version of the interpreter.
 ### REPL
 
 ```bash
-java -jar build/libs/quiver-3.0.1.jar repl
+java -jar build/libs/quiver-3.0.2.jar repl
 ```
 
 While developing, `./gradlew runRepl` starts the same REPL from the sources.
@@ -176,8 +207,8 @@ step, with the trace of a concrete input.
 Each of them is a complete program:
 
 ```bash
-java -jar build/libs/quiver-3.0.1.jar run -i src/main/resources/abn.quiver a a b b  # true
-java -jar build/libs/quiver-3.0.1.jar run -i src/main/resources/abn.quiver a a b    # false
+java -jar build/libs/quiver-3.0.2.jar run -i src/main/resources/abn.quiver a a b b  # true
+java -jar build/libs/quiver-3.0.2.jar run -i src/main/resources/abn.quiver a a b    # false
 ```
 
 This interpreter defines the precise operational semantics, notably the matching

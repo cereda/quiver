@@ -13,6 +13,19 @@ is declared by promoting the `[Unreleased]` section to a version heading.
 
 ## [Unreleased]
 
+## [3.0.2] - 2026-12-12
+
+### Fixed
+
+- The **documentation of the symbols the completion offers**: the list is the
+  set of symbols of the automaton of the loaded program, and not the set of
+  symbols the program mentions. The automaton of a run is mutable, so a rule
+  may insert a transition with a symbol the program never names; the list the
+  completion consults is nevertheless the one the automaton had when the
+  program was loaded, and it is computed once per load. The documentation of
+  the session and of the completion now says so, and the two tests that name
+  the list say so as well. The behaviour of the interpreter is unchanged.
+
 ## [3.0.1] - 2026-11-17
 
 ### Changed
